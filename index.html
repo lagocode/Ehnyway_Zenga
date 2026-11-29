@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="파스텔 블록부터 이상한 물건까지, 물리 법칙으로 탑을 쌓아보세요.">
+  <title>STACK LAB — 탑 쌓기 연구소</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="STACK LAB 홈">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>STACK <b>LAB</b></span>
+      </a>
+      <div class="header-record">
+        <span class="record-dot" aria-hidden="true"></span>
+        <span id="best-label">내 최고 기록</span>
+        <strong id="best-score">0</strong>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro-row">
+        <div>
+          <p class="eyebrow">A TINY PHYSICS PLAYGROUND</p>
+          <h1>오늘은 얼마나<br><em>높이</em> 쌓을 수 있을까?</h1>
+          <p class="intro-copy">균형은 아슬아슬하게, 블록은 귀엽게. 무너지기 전까지 쌓아봐요.</p>
+        </div>
+        <div class="intro-doodle" aria-hidden="true">
+          <span class="doodle-block block-a"></span>
+          <span class="doodle-block block-b"></span>
+          <span class="doodle-block block-c"></span>
+          <span class="doodle-spark">✳</span>
+        </div>
+      </section>
+
+      <div class="game-grid">
+        <section class="game-card" aria-label="탑 쌓기 게임">
+          <div class="game-toolbar">
+            <div class="mode-switch" role="group" aria-label="게임 모드 선택">
+              <button class="mode-button is-active" data-mode="normal" type="button">
+                <span class="mode-icon normal-icon" aria-hidden="true">▰</span>
+                보통 쌓기
+              </button>
+              <button class="mode-button" data-mode="hard" type="button">
+                <span class="mode-icon hard-icon" aria-hidden="true">☻</span>
+                이상한 물건
+                <span class="mode-tag">HARD</span>
+              </button>
+            </div>
+            <div class="score-box" aria-live="polite">
+              <span>현재 점수</span>
+              <strong id="score">0</strong>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <div class="canvas-topline">
+              <span class="live-indicator"><i></i><b id="mode-caption">PASTEL BLOCKS</b></span>
+              <span class="canvas-hint">위치 이동 후 놓기</span>
+            </div>
+            <canvas id="game-canvas" width="720" height="700" aria-label="블록을 쌓는 게임 화면"></canvas>
+            <div class="canvas-bottomline" aria-hidden="true">
+              <span>KEEP IT BALANCED</span>
+              <span>✳</span>
+            </div>
+          </div>
+
+          <div class="game-controls">
+            <button id="drop-button" class="drop-button" type="button">
+              <span aria-hidden="true">↓</span> 블록 떨어뜨리기
+            </button>
+            <p class="control-help">마우스/손가락으로 위치를 옮기고 버튼을 눌러요 <kbd>SPACE</kbd></p>
+          </div>
+          <p id="game-message" class="game-message" aria-live="polite">다음 블록이 준비됐어요. 어디에 놓을까요?</p>
+        </section>
+
+        <aside class="side-column">
+          <section class="side-card howto-card">
+            <div class="side-card-heading">
+              <span class="heading-sticker">HOW TO PLAY</span>
+              <span class="tiny-star" aria-hidden="true">✳</span>
+            </div>
+            <h2>쌓기는 간단해요.</h2>
+            <ol class="howto-list">
+              <li><span>01</span><p>블록을 좌우로 움직여요.</p></li>
+              <li><span>02</span><p>떨어뜨리기 버튼을 눌러요.</p></li>
+              <li><span>03</span><p>물리 법칙에 맡기고 다음 블록!</p></li>
+            </ol>
+            <div class="side-tip"><span aria-hidden="true">☝</span> 너무 한쪽으로 쏠리면 와르르!</div>
+          </section>
+
+          <section class="side-card mode-note" id="mode-note">
+            <div class="mode-note-icon" id="mode-note-icon" aria-hidden="true">🌈</div>
+            <div>
+              <p class="mini-label">NOW PLAYING</p>
+              <h3 id="mode-note-title">무지개 블록 모드</h3>
+              <p id="mode-note-copy">말랑한 파스텔 블록을 차곡차곡 쌓아보세요.</p>
+            </div>
+          </section>
+
+          <section class="side-card record-card">
+            <div>
+              <p class="mini-label">LOCAL BEST</p>
+              <h3>이 기기의 최고 기록</h3>
+            </div>
+            <div class="record-numbers">
+              <div><span>보통</span><strong id="normal-best">0</strong></div>
+              <div><span>하드</span><strong id="hard-best">0</strong></div>
+            </div>
+            <p class="record-footnote">기록은 이 브라우저에만 저장돼요.</p>
+          </section>
+
+          <section class="result-card" id="result-card" hidden>
+            <div class="result-spark" aria-hidden="true">✳</div>
+            <p class="mini-label" id="result-kicker">THE TOWER FELL</p>
+            <h2 id="result-title">와르르!</h2>
+            <p class="result-copy" id="result-copy">이번 탑은 여기까지!</p>
+            <div class="final-score"><strong id="final-score">0</strong><span>BLOCKS</span></div>
+            <div class="result-actions">
+              <button id="share-button" class="share-button" type="button">링크로 공유 ↗</button>
+              <button id="restart-button" class="restart-button" type="button">다시 쌓기</button>
+            </div>
+            <p class="share-note" id="share-note">공유 링크를 열면 완성된 탑을 볼 수 있어요.</p>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="site-footer">
+        <span>STACK LAB / 작은 탑 쌓기 연구소</span>
+        <span>NO LOGIN · JUST STACK</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
